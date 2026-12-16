@@ -21,5 +21,5 @@ Para editar paquetes, modifica el arreglo `PKG` en `assets/app.js`.
 
 ## Notas
 - Precios de Honduras tomados de touristikhn.com (diciembre 2026). Los internacionales se muestran "a cotizar".
-- Las fotos internacionales son de Unsplash y sirven de referencia; las de hoteles son las promociones actuales de Touristik.
+- Las fotos internacionales son de Unsplash y sirven de referencia. Los flyers de hoteles (`assets/img/`) son las promociones de Touristik recoloreadas del rojo al azul de la marca.
 - Textos entre corchetes `[ ]` son espacios a confirmar con el cliente.
