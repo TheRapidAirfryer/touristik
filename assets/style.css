@@ -287,6 +287,15 @@ form.lead h2{grid-column:1/-1;font-size:24px}
 form.lead p{grid-column:1/-1;color:var(--gris);margin-top:-8px}
 form.lead .btn{grid-column:1/-1}
 .map{border:0;width:100%;height:360px;border-radius:var(--r);margin-top:40px;background:var(--fondo)}
+.mapcard{position:relative;margin-top:40px;height:380px;border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sombra)}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapzoom{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:var(--sombra);overflow:hidden}
+.mapzoom span{width:36px;height:36px;display:grid;place-items:center;font-size:20px;color:var(--tinta);font-weight:500}
+.mapzoom span+span{border-top:1px solid var(--borde)}
+.mapinfo{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:var(--sombra-lg);max-width:320px}
+.mapinfo small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--azul)}
+.mapinfo b{display:block;font-size:18px;color:var(--tinta);margin:4px 0}
+.mapinfo p{font-size:14px;color:var(--gris);margin-bottom:14px}
 
 /* FAQ */
 .faq{max-width:820px;margin:0 auto}
@@ -397,6 +406,9 @@ footer .logo img{height:44px;margin-bottom:16px}
   .ig{grid-template-columns:repeat(3,1fr)}
   footer .cols{grid-template-columns:1fr}
   .wa-fab{display:none}
+  .mapcard{height:460px}
+  .mapinfo{left:12px;right:12px;bottom:12px;max-width:none}
+  .mapbub{display:none}
   .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--borde);padding:8px 10px}
   .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--tinta);padding:6px;border-radius:var(--r-sm)}
   .mbar a .ico{color:var(--azul)}
