@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios </title>
+<meta name="description" content=" Touristik · Paquetes, boletos aéreos, cruceros y renta de autos|Paquetes turísticos, boletos aéreos, cruceros, renta de autos, viajes en grupo y financiamiento. Cotiza gratis con Touristik.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Servicios</span></div>
+ <h1 style="font-size:clamp(30px,3.6vw,44px)">Todo tu viaje, <span class="script">en un solo lugar</span></h1>
+ <p>Más que paquetes: nos encargamos de cada parte de tu viaje para que solo pienses en disfrutar.</p>
+</div></div>
+<section style="padding-top:48px"><div class="wrap" id="svcs"></div></section>
+<section class="alt">
+ <div class="wrap split">
+  <div><span class="eyebrow">Financiamiento</span><h2>Viaja ahora, <span class="script">paga a cuotas</span></h2>
+   <p class="muted">Aparta tu viaje con un anticipo y paga el saldo en cuotas antes de la fecha de salida. Tu asesor te explica los planes disponibles según el paquete y la temporada.</p>
+   <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-p btn-r btn-lg" href="#" data-wa="Hola Touristik, quiero información sobre el financiamiento.">Consultar planes</a></div></div>
+  <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1000&q=75&auto=format&fit=crop" alt="Vista desde la ventana del avión">
+ </div>
+</section>
+<section><div class="wrap" id="cta"></div></section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('servicios.html');
+const S=[
+ ['bag','Paquetes turísticos','Hotel, alimentación y traslados en un solo precio, en Honduras y el extranjero.',['Resorts todo incluido en Roatán, Tela y La Ceiba','Paquetes internacionales con vuelo + hotel','Escapadas de fin de semana y feriados'],'1520250497591-112f2f40a3f4','Ver paquetes','paquetes.html'],
+ ['plane','Boletos aéreos','Buscamos la mejor ruta y tarifa para tus vuelos nacionales e internacionales.',['Salidas desde San Pedro Sula, Tegucigalpa y Roatán','Comparación de aerolíneas y horarios','Apoyo con cambios y equipaje'],'1436491865332-7a61a109cc05','Cotizar vuelo','Hola Touristik, quiero cotizar boletos aéreos.'],
+ ['ship','Cruceros','Asesoría completa para elegir naviera, itinerario y camarote.',['Caribe occidental, Bahamas y más','Vuelo al puerto de salida','Excursiones en cada puerto'],'1548574505-5e239809ee19','Cotizar crucero','Hola Touristik, quiero información de cruceros.'],
+ ['car','Renta de autos','Muévete a tu ritmo con vehículos de las principales arrendadoras.',['Entrega en aeropuerto u hotel','Seguros incluidos según el plan','En Honduras y en el extranjero'],'1449965408869-eaa3f722e40d','Cotizar auto','Hola Touristik, necesito renta de auto.'],
+ ['users','Viajes en grupo','Paseos familiares, empresariales, excursiones y viajes de graduación.',['Tarifas especiales para grupos','Transporte privado y coordinador','Itinerarios a la medida'],'1552074284-5e88ef1aef18','Cotizar grupo','Hola Touristik, quiero cotizar un viaje en grupo.']
+];
+svcs.innerHTML = S.map(([i,t,d,l,img,b,act],k)=>`<div class="svc ${k%2?'rev':''}"><img loading="lazy" src="${US(img,900)}" alt="${t}"><div class="tx"><span class="perk"><span class="ic">${ic(i)}</span></span><h2 style="font-size:28px">${t}</h2><p class="muted">${d}</p><ul>${l.map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul><div>${act.endsWith('.html')?`<a class="btn btn-p btn-r" href="${act}">${b} ${ic('arrow')}</a>`:`<a class="btn btn-p btn-r" href="#" data-wa="${act}">${b} ${ic('arrow')}</a>`}</div></div></div>`).join('');
+cta.innerHTML = ctaBand();
+</script>
+</body>
+</html>

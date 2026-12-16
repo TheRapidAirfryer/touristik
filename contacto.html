@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto </title>
+<meta name="description" content=" Touristik · Cotiza tu viaje gratis|Contacta a Touristik en San Pedro Sula: teléfono +504 2516-1700, WhatsApp +504 3237-0002, info@touristikhn.com. Cotiza tu viaje gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Contacto</span></div>
+ <h1 style="font-size:clamp(30px,3.6vw,44px)">Hablemos de <span class="script">tu próximo viaje</span></h1>
+ <p>Escríbenos por WhatsApp, llámanos o visítanos. Respondemos con una cotización clara y sin compromiso.</p>
+</div></div>
+<section style="padding-top:48px">
+ <div class="wrap cgrid">
+  <div class="cinfo" id="cinfo"></div>
+  <form class="lead" id="lead">
+   <h2>Solicita tu cotización gratis</h2>
+   <p>Completa los datos y te contactamos por WhatsApp.</p>
+   <label class="fld">Nombre completo<input id="cNom" required placeholder="Tu nombre"></label>
+   <label class="fld">Teléfono<input id="cTel" required placeholder="+504 0000-0000"></label>
+   <label class="fld">Servicio<select id="cSer"><option>Paquete turístico</option><option>Boletos aéreos</option><option>Crucero</option><option>Renta de auto</option><option>Viaje en grupo</option></select></label>
+   <label class="fld">Destino<input id="cDes" placeholder="Ej. Roatán, Cancún, Nueva York"></label>
+   <label class="fld">Fecha aproximada<input id="cFec" type="date"></label>
+   <label class="fld">Viajeros<input id="cPax" placeholder="Ej. 2 adultos, 1 niño"></label>
+   <label class="fld full">Comentarios<textarea id="cCom" rows="4" placeholder="Presupuesto, preferencias de hotel, ocasión especial…"></textarea></label>
+   <button class="btn btn-wa btn-lg" type="submit" id="cBtn"></button>
+  </form>
+ </div>
+ <div class="wrap"><iframe class="map" loading="lazy" title="Ubicación de Touristik" src="https://www.google.com/maps?q=Edificios+Castro+Valle,+San+Pedro+Sula,+Honduras&output=embed"></iframe></div>
+</section>
+<section class="alt" id="faq">
+ <div class="wrap">
+  <div class="sh" style="justify-content:center;text-align:center"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2></div></div>
+  <div class="faq">
+   <details open><summary>¿Necesito crear una cuenta para reservar?</summary><p>No. Eliges tu paquete, indicas fechas y viajeros, y la solicitud llega directo a un asesor por WhatsApp.</p></details>
+   <details><summary>¿Puedo pagar mi viaje en cuotas?</summary><p>Sí. Puedes apartar con un anticipo y pagar el saldo en cuotas antes de viajar. Tu asesor te explica los planes disponibles.</p></details>
+   <details><summary>¿Los precios son por persona?</summary><p>Cada paquete indica si el precio es por persona o por pareja. Las tarifas son en ocupación doble y varían según temporada.</p></details>
+   <details><summary>¿Me ayudan con visa y requisitos de viaje?</summary><p>Sí. Te orientamos con pasaporte, visa, permisos para menores y requisitos de entrada de cada destino.</p></details>
+   <details><summary>¿Qué formas de pago aceptan?</summary><p>[Confirmar con Touristik: transferencia, depósito, tarjeta de crédito o débito y financiamiento.]</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('contacto.html');
+cinfo.innerHTML = [
+ ['chat','WhatsApp',`<a href="#" data-wa="Hola Touristik, quiero información.">${WA_TXT}</a>`],
+ ['phone','Call center',`<a href="tel:${TEL}">${TEL_TXT}</a>`],
+ ['mail','Correo',`<a href="mailto:${MAIL}">${MAIL}</a>`],
+ ['pin','Oficina','Edificios Castro Valle, 6.ª Av. 11 Calle NO, San Pedro Sula, Cortés'],
+ ['clock','Horario','[Confirmar horario de atención]']
+].map(([i,t,v])=>`<div class="ci"><span class="ic">${ic(i)}</span><div><small>${t}</small><b>${v}</b></div></div>`).join('');
+cBtn.innerHTML = WA_SVG+'Enviar solicitud por WhatsApp';
+lead.onsubmit = e => { e.preventDefault(); wa(`Hola Touristik 👋 Solicito una cotización:\n• Nombre: ${cNom.value}\n• Teléfono: ${cTel.value}\n• Servicio: ${cSer.value}\n• Destino: ${cDes.value||'por definir'}\n• Fecha: ${cFec.value||'flexible'}\n• Viajeros: ${cPax.value||'por definir'}\n• Comentarios: ${cCom.value||'—'}`); };
+</script>
+</body>
+</html>

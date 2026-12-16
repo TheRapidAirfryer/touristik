@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquetes de viaje </title>
+<meta name="description" content=" Touristik · Agencia de viajes en San Pedro Sula|Paquetes a Roatán, Tela, La Ceiba, Cancún, Nueva York, Europa y cruceros. Filtra por destino y precio y reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Paquetes</span></div>
+ <h1 style="font-size:clamp(30px,3.6vw,44px)">Paquetes <span class="script">de viaje</span></h1>
+ <p>Playas de Honduras, destinos internacionales y cruceros. Filtra y encuentra el viaje ideal en segundos.</p>
+</div></div>
+<section style="padding-top:40px">
+ <div class="wrap catalog">
+  <aside class="filters" id="filters">
+   <h4>Destino</h4><div id="fDest"></div>
+   <h4>Tipo de viaje</h4><div id="fTipo"></div>
+   <h4>Presupuesto por persona</h4>
+   <select id="fPre"><option value="0">Cualquier precio</option><option value="100">Hasta $100</option><option value="250">Hasta $250</option><option value="600">Hasta $600</option></select>
+   <h4>Promociones</h4><label class="opt"><input type="checkbox" id="fOf">Solo ofertas</label>
+   <button class="btn btn-o btn-block" style="margin-top:18px" id="fReset">Limpiar filtros</button>
+  </aside>
+  <div>
+   <div class="bar">
+    <span id="count" class="muted"></span>
+    <div style="display:flex;gap:10px">
+     <button class="btn btn-o fbtn" onclick="filters.classList.toggle('open')" id="fToggle"></button>
+     <select id="orden"><option value="rel">Más relevantes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+    </div>
+   </div>
+   <div class="grid" id="list"></div>
+   <div class="empty" id="empty" style="display:none">No hay paquetes con esos filtros. <a href="#" data-wa="Hola Touristik, busco un paquete que no encuentro en el sitio." style="color:var(--azul);font-weight:600">Pídelo a un asesor</a></div>
+  </div>
+ </div>
+</section>
+<section class="alt"><div class="wrap" id="cta"></div></section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('paquetes.html');
+fToggle.innerHTML = ic('filter')+'Filtros';
+const tipos=[...new Set(PKG.map(p=>p.tipo))];
+fDest.innerHTML = Object.entries(DEST).map(([k,v])=>`<label class="opt"><input type="checkbox" value="${k}">${v.n} <span class="muted" style="margin-left:auto;font-size:13px">${PKG.filter(p=>p.d===k).length}</span></label>`).join('');
+fTipo.innerHTML = tipos.map(t=>`<label class="opt"><input type="checkbox" value="${t}">${t}</label>`).join('');
+const d0=qs('destino'); if(d0){const c=fDest.querySelector(`input[value="${d0}"]`); if(c)c.checked=true;}
+if(qs('oferta')) fOf.checked=true;
+function render(){
+  const ds=[...fDest.querySelectorAll('input:checked')].map(i=>i.value);
+  const ts=[...fTipo.querySelectorAll('input:checked')].map(i=>i.value);
+  const max=+fPre.value;
+  let L=PKG.filter(p=>(!ds.length||ds.includes(p.d))&&(!ts.length||ts.includes(p.tipo))&&(!max||(p.p&&p.p<=max))&&(!fOf.checked||p.hot==='Oferta'||p.hot==='Promo'||p.hot==='Mejor precio'));
+  if(orden.value!=='rel'){L=[...L].sort((a,b)=>((a.p||1e9)-(b.p||1e9))*(orden.value==='asc'?1:-1));}
+  list.innerHTML=L.map(card).join('');
+  count.textContent=L.length+(L.length===1?' paquete encontrado':' paquetes encontrados');
+  empty.style.display=L.length?'none':'block';
+}
+filters.addEventListener('change',render); orden.onchange=render;
+fReset.onclick=()=>{filters.querySelectorAll('input').forEach(i=>i.checked=false);fPre.value='0';render();};
+cta.innerHTML=ctaBand();
+render();
+</script>
+</body>
+</html>

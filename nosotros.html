@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosotros </title>
+<meta name="description" content=" Touristik · Agencia de viajes en San Pedro Sula|Conoce a Touristik, agencia de viajes en San Pedro Sula, Honduras. Atención personalizada en oficina, teléfono y WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Nosotros</span></div>
+ <h1 style="font-size:clamp(30px,3.6vw,44px)">Somos <span class="script">Touristik</span></h1>
+ <p>Una agencia de viajes hondureña que hace que planear tu viaje sea tan fácil como enviar un mensaje.</p>
+</div></div>
+<section>
+ <div class="wrap split">
+  <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1000&q=75&auto=format&fit=crop" alt="Isla en el Caribe hondureño">
+  <div><span class="eyebrow">Nuestra historia</span><h2>Viajes pensados para hondureños</h2>
+   <p class="muted">Desde nuestra oficina en San Pedro Sula ayudamos a familias, parejas, grupos y empresas a viajar dentro y fuera de Honduras. Conocemos los destinos, negociamos con hoteles y aerolíneas, y acompañamos a cada cliente desde la primera consulta hasta el regreso a casa.</p>
+   <p class="muted">[Espacio para la historia real de la empresa: año de fundación, fundadores y logros.]</p></div>
+ </div>
+</section>
+<div class="stats" style="border-top:1px solid var(--borde)"><div class="wrap">
+ <div class="stat"><b>+50</b><span>tours nacionales e internacionales</span></div>
+ <div class="stat"><b>800+</b><span>publicaciones de viajes en Instagram</span></div>
+ <div class="stat"><b>5</b><span>servicios: paquetes, vuelos, cruceros, autos y grupos</span></div>
+ <div class="stat"><b>1</b><span>oficina física en San Pedro Sula</span></div>
+</div></div>
+<section class="alt">
+ <div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Nuestros valores</span><h2>Lo que nos distingue</h2></div></div>
+  <div class="feats" id="vals"></div>
+ </div>
+</section>
+<section><div class="wrap" id="cta"></div></section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('nosotros.html');
+vals.innerHTML = [['users','Atención cercana','Hablas con una persona real que conoce tu viaje de principio a fin.'],['tag','Precios transparentes','Cotizaciones claras, sin cargos ocultos ni sorpresas.'],['shield','Respaldo formal','Empresa legalmente constituida: TOURISTIK-HN, S.A. de C.V.'],['card','Facilidades de pago','Financiamiento para que viajar no tenga que esperar.']]
+ .map(([i,t,d])=>`<div class="feat"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+cta.innerHTML = ctaBand();
+</script>
+</body>
+</html>

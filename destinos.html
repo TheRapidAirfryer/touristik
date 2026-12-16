@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinos </title>
+<meta name="description" content=" Touristik · Honduras, Caribe, Estados Unidos, Europa y cruceros|Explora los destinos de Touristik: Roatán, Tela, La Ceiba, Cancún, Nueva York, Europa y cruceros por el Caribe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><span>Destinos</span></div>
+ <h1 style="font-size:clamp(30px,3.6vw,44px)">Explora <span class="script">nuestros destinos</span></h1>
+ <p>Desde el Caribe hondureño hasta Nueva York o Europa. Elige un destino para ver sus paquetes o pide una cotización a la medida.</p>
+</div></div>
+<section style="padding-top:48px">
+ <div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Honduras</span><h2>Lo mejor de nuestro Caribe</h2></div></div>
+  <div class="pgrid" id="hn"></div>
+ </div>
+</section>
+<section class="alt">
+ <div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Internacional</span><h2>El mundo desde San Pedro Sula</h2><p>Vuelos, hoteles, traslados y asesoría de visa en un solo lugar.</p></div></div>
+  <div class="dgrid" id="intl"></div>
+ </div>
+</section>
+<section><div class="wrap" id="cta"></div></section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('destinos.html');
+const HN=[['Roatán','Islas de la Bahía','Buceo y arrecife','1559128010-7c1ad6e1b6a5',240],['Tela','Atlántida','Resorts y golf','1520250497591-112f2f40a3f4',98],['La Ceiba','Atlántida','Selva y playa','1552074284-5e88ef1aef18',80],['Cayos Cochinos','Islas de la Bahía','Excursión de un día','1544551763-46a013bb70d5',0]];
+hn.innerHTML = HN.map(([n,s,tg,img,p])=>`<a class="pcard" href="paquetes.html?destino=honduras"><img loading="lazy" src="${US(img,700)}" alt="${n}"><span class="tg">${tg}</span><div class="band"><span style="display:block"><b>${n}</b><span>${ic('pin')}${s}</span></span><span class="pr">${p?`Desde<strong>$${p}</strong>`:`Precio<strong style="font-size:17px">A cotizar</strong>`}</span></div></a>`).join('');
+intl.innerHTML = ['caribe','usa','europa','crucero'].map(k=>{const v=DEST[k];const c=PKG.filter(p=>p.d===k).length;return `<a class="dcard" href="paquetes.html?destino=${k}"><img loading="lazy" src="${v.img}" alt="${v.n}"><div class="lbl"><span><b>${v.n}</b><span>${v.s}</span></span>${ic('arrow')}</div></a>`}).join('');
+cta.innerHTML = ctaBand();
+</script>
+</body>
+</html>

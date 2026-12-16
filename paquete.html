@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquete </title>
+<meta name="description" content=" Touristik|Detalle del paquete: qué incluye, itinerario y reserva por WhatsApp con Touristik.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main>
+<div class="ph-head" style="padding:24px 0;background:#fff;border:0"><div class="wrap">
+ <div class="crumbs" id="crumbs"></div>
+</div></div>
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="gal" id="gal"></div>
+  <div class="det">
+   <div>
+    <div class="loc" id="loc"></div>
+    <h1 id="tit" style="margin-top:6px"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="blk"><h2>Sobre este paquete</h2><p id="desc"></p></div>
+    <div class="blk"><h2>Qué incluye</h2><ul class="inc" id="inc"></ul></div>
+    <div class="blk"><h2>No incluye</h2><ul class="inc no" id="noinc"></ul></div>
+    <div class="blk"><h2>Itinerario sugerido</h2><ul class="itin" id="itin"></ul></div>
+    <div class="blk" style="border:0"><h2>Condiciones</h2>
+     <ul class="inc" style="grid-template-columns:1fr" id="cond"></ul></div>
+   </div>
+   <aside class="book">
+    <div id="bPrice"></div>
+    <div class="row">
+     <label class="fld full">Fecha de viaje<input type="date" id="bFecha"></label>
+     <label class="fld">Adultos<select id="bAd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+     <label class="fld">Niños<select id="bNi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <div class="est" id="est"></div>
+    <button class="btn btn-wa btn-lg btn-block" id="bWa"></button>
+    <div class="or">o</div>
+    <a class="btn btn-o btn-block" href="tel:+50425161700" id="bTel"></a>
+    <ul class="assure" id="assure"></ul>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="alt">
+ <div class="wrap">
+  <div class="sh"><div><span class="eyebrow">También te puede gustar</span><h2>Paquetes similares</h2></div></div>
+  <div class="grid" id="rel"></div>
+ </div>
+</section>
+</main>
+<div id="bottom"></div>
+<script src="assets/app.js"></script>
+<script>
+layout('paquetes.html');
+const P = byId(qs('id')) || PKG[0];
+document.title = P.t+' | Touristik';
+crumbs.innerHTML = `<a href="index.html">Inicio</a><span>/</span><a href="paquetes.html">Paquetes</a><span>/</span><a href="paquetes.html?destino=${P.d}">${DEST[P.d].n}</a><span>/</span><span>${P.t}</span>`;
+const extra = {honduras:['1559128010-7c1ad6e1b6a5','1544551763-46a013bb70d5'],caribe:['1552074284-5e88ef1aef18','1571003123894-1f0594d2b5d9'],usa:['1436491865332-7a61a109cc05','1449965408869-eaa3f722e40d'],europa:['1585208798174-6cedd86e019a','1436491865332-7a61a109cc05'],crucero:['1559128010-7c1ad6e1b6a5','1544551763-46a013bb70d5']}[P.d];
+gal.innerHTML = `<img src="${P.img}" alt="${P.t}">`+extra.map(id=>`<img loading="lazy" src="${US(id,700)}" alt="">`).join('');
+loc.innerHTML = ic('pin')+P.l;
+tit.textContent = P.t;
+chips.innerHTML = [['moon',P.n],['sun',P.tipo],['globe',DEST[P.d].n]].map(([i,t])=>`<span class="chip">${ic(i)}${t}</span>`).join('') + (P.hot?`<span class="chip" style="background:var(--azul);color:#fff">${ic('tag')}${P.hot}</span>`:'');
+desc.textContent = P.p
+ ? `Disfruta ${P.l} con ${P.t}: ${P.inc[0].toLowerCase()} y ${P.inc[1].toLowerCase()}. Ideal para escapadas de fin de semana, vacaciones en familia o en pareja. Tu asesor confirma disponibilidad y te ayuda con transporte si lo necesitas.`
+ : `Armamos este viaje a tu medida: elegimos contigo las fechas, el hotel y los vuelos desde Honduras. El precio depende de la temporada y la disponibilidad, por eso te enviamos una cotización personalizada sin compromiso.`;
+inc.innerHTML = P.inc.map(i=>`<li>${ic('check')}${i}</li>`).join('');
+noinc.innerHTML = P.no.map(i=>`<li>${ic('x')}${i}</li>`).join('');
+itin.innerHTML = (P.itin||ITIN_PLAYA).map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');
+cond.innerHTML = ['Precios sujetos a disponibilidad y temporada.','Tarifa en ocupación doble salvo que se indique lo contrario.','Se aparta con anticipo; el saldo puede financiarse.','Cambios de fecha según políticas del hotel o la naviera.'].map(t=>`<li>${ic('check')}${t}</li>`).join('');
+bPrice.innerHTML = precio(P);
+function calc(){ const est=document.getElementById('est');
+  const a=+bAd.value, n=+bNi.value;
+  if(!P.p){ est.innerHTML=`<span>${a} adulto${a>1?'s':''}${n?`, ${n} niño${n>1?'s':''}`:''}</span><b>Cotización personalizada</b>`; return; }
+  const per = P.u.includes('2') ? P.p/2 : P.p;
+  est.innerHTML = `<span>Total estimado (${a} adulto${a>1?'s':''}${n?` + ${n} niño${n>1?'s':''}`:''})</span><b>$${Math.round(per*a).toLocaleString('en-US')}${n?' + niños':''}</b>`;
+}
+bAd.onchange=bNi.onchange=calc; calc();
+bWa.innerHTML = WA_SVG+'Reservar por WhatsApp';
+bTel.innerHTML = ic('phone')+'Llamar al '+TEL_TXT;
+bWa.onclick = () => wa(`Hola Touristik 👋 Quiero reservar este paquete:\n• ${P.t} (${P.l})\n• Fecha: ${bFecha.value||'por definir'}\n• Adultos: ${bAd.value} · Niños: ${bNi.value}\n¿Me confirman disponibilidad y precio final?`);
+assure.innerHTML = [['shield','Precio garantizado, sin cargos ocultos'],['card','Opción de pago a cuotas'],['chat','Respuesta de un asesor real']].map(([i,t])=>`<li>${ic(i)}${t}</li>`).join('');
+rel.innerHTML = PKG.filter(p=>p.d===P.d&&p.id!==P.id).concat(PKG.filter(p=>p.d!==P.d)).slice(0,3).map(card).join('');
+</script>
+</body>
+</html>
