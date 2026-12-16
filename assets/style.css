@@ -200,10 +200,11 @@ section.alt{background:var(--fondo)}
 .step p{font-size:15px;color:var(--gris)}
 
 /* Banda CTA */
-.cta-band{background:var(--azul);color:#fff;border-radius:16px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-band{background:var(--azul);color:#fff;border-radius:16px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:nowrap}
 .cta-band h2{color:#fff;max-width:620px}
 .cta-band p{color:#D6E2FB;margin-top:10px;max-width:560px}
-.cta-band .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta-band>div:first-child{flex:1 1 auto;min-width:0}
+.cta-band .ctas{display:flex;gap:12px;flex-wrap:nowrap;flex:none;justify-content:flex-end}
 
 /* Page header */
 .ph-head{background:var(--fondo);border-bottom:1px solid var(--borde);padding:48px 0 40px}
@@ -326,6 +327,8 @@ footer .logo img{height:44px;margin-bottom:16px}
   .burger{display:block}
   nav.main.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--borde);box-shadow:var(--sombra-lg)}
   nav.main.open a{padding:12px 8px}
+  .cta-band{flex-wrap:wrap}
+  .cta-band .ctas{flex-wrap:wrap;justify-content:flex-start}
   .grid,.pgrid{grid-template-columns:repeat(2,1fr)}
   .perks{grid-template-columns:repeat(2,1fr)}
   .hero .hgrid,.why{grid-template-columns:1fr}
@@ -370,6 +373,7 @@ footer .logo img{height:44px;margin-bottom:16px}
   .dcard .lbl{padding:10px}
   .dcard .lbl .ico{display:none}
   .cta-band{padding:32px 24px}
+  .cta-band .ctas .btn{flex:1}
   .gal{grid-template-columns:1fr;grid-template-rows:240px}
   .gal img:not(:first-child){display:none}
   .gal img:first-child{grid-row:auto}
